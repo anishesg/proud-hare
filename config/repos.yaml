@@ -1,0 +1,137 @@
+repos:
+  # --- Tier 1: Priority targets — big name companies, proven external PR merges ---
+  # These are the repos we always want to PR to. High resume value, fast reviews.
+
+  - slug: ollama/ollama
+    language: go
+    tier: 1
+    install_cmd: "go mod download"
+    test_cmd: "go test ./..."
+    contributing_url: https://github.com/ollama/ollama/blob/main/docs/development.md
+    notes: "170k stars. 34 ext PRs/60d. Assigned reviewer fast. Commit: <package>: <desc>. No DCO."
+
+  - slug: openai/openai-agents-python
+    language: python
+    tier: 1
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "25k stars. OpenAI's ONLY repo that merges ext PRs. 24 ext/60d. 1-3d merge."
+
+  - slug: huggingface/transformers
+    language: python
+    tier: 1
+    requires_cla: true
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "160k stars. 54 ext PRs/60d. Sub-day merge. CLA required. Flagship HF repo."
+
+  - slug: huggingface/diffusers
+    language: python
+    tier: 1
+    requires_cla: true
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "33k stars. 48 ext PRs/60d. Has 'looking for contribution' tags. 5+ GFIs."
+
+  - slug: anthropics/claude-code-action
+    language: typescript
+    tier: 1
+    install_cmd: "npm install"
+    test_cmd: "npm test"
+    notes: "7k stars. 14 ext PRs/60d. 1 GFI. Best Anthropic repo for contributions."
+
+  - slug: anthropics/claude-agent-sdk-python
+    language: python
+    tier: 1
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "6.5k stars. 9 ext PRs/60d. 2 GFIs. Same-day merge. Anthropic agent SDK."
+
+  - slug: vllm-project/vllm
+    language: python
+    tier: 1
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "78k stars. Active community. Fill PR template (Purpose/Test Plan/Test Result)."
+
+  # --- Tier 2: Strong targets — good name recognition, solid merge rates ---
+
+  - slug: google/adk-python
+    language: python
+    tier: 2
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "19k stars. Google Agent Dev Kit. 5 GFIs, 5 help-wanted. 4-6d merge."
+
+  - slug: google-deepmind/mujoco
+    language: cpp
+    tier: 2
+    install_cmd: "cmake -B build && cmake --build build"
+    test_cmd: "cd build && ctest"
+    notes: "13k stars. DeepMind physics sim. 25 ext PRs/60d. 3 GFIs. 1-5d merge."
+
+  - slug: huggingface/peft
+    language: python
+    tier: 2
+    requires_cla: true
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "21k stars. Highest ext merge rate of any HF repo (72/60d). 1-3d merge."
+
+  - slug: pydantic/pydantic-ai
+    language: python
+    tier: 2
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "17k stars. Only AI repo with real GFI labels. Growing fast. 23h merge."
+
+  - slug: pydantic/pydantic
+    language: python
+    tier: 2
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "28k stars. 203 open bugs. Well-maintained. No formal barriers."
+
+  - slug: huggingface/smolagents
+    language: python
+    tier: 2
+    requires_cla: true
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "27k stars. HF agent framework. 15 ext PRs/60d. 1-14d merge."
+
+  - slug: qdrant/qdrant
+    language: rust
+    tier: 2
+    install_cmd: "cargo build"
+    test_cmd: "cargo test"
+    notes: "31k stars. No CLA. 4 GFIs. Cleanest process of any vector DB."
+
+  - slug: run-llama/llama_index
+    language: python
+    tier: 2
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "49k stars. 18 ext PRs/60d. 4h median merge. Bug fixes welcome."
+
+  - slug: BerriAI/litellm
+    language: python
+    tier: 2
+    requires_cla: true
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "44k stars. 648 open bugs. CLA = one web click. Tests required."
+
+  - slug: streamlit/streamlit
+    language: python
+    tier: 2
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest lib/tests -x -q"
+    notes: "44k stars. Bug fixes accepted freely. CI needs maintainer approval first time."
+
+  - slug: google/magika
+    language: python
+    tier: 2
+    install_cmd: "pip install -e '.[dev]'"
+    test_cmd: "pytest tests -x -q"
+    notes: "17k stars. Google AI file detection. 16 ext PRs/60d. 5 help-wanted."

@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+node_modules/
+cdk.out/
+.DS_Store
+
+# Local scratch
+scratch/
+/tmp-clones/
+*.sarif
+*.local.json

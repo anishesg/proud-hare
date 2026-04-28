@@ -1,0 +1,46 @@
+[project]
+name = "proud-hare"
+version = "0.1.0"
+description = "Automated OSS bug-fixer that opens PRs to popular repos via a cheap-to-expensive model funnel."
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+dependencies = [
+    "boto3>=1.35",       # Bedrock Converse, DynamoDB, Secrets Manager
+    "pyyaml>=6.0",       # config/repos.yaml
+    "httpx>=0.27",       # GitHub GraphQL (no OpenRouter — all inference is Bedrock)
+    "pygithub>=2.4",     # GitHub REST for PR submission via App
+    "pyjwt[crypto]>=2.9",# GitHub App JWT for installation-token exchange
+    "tree-sitter>=0.23", # Layer-4 scope extraction
+    "tree-sitter-languages>=1.10",
+    "tenacity>=9.0",     # Bedrock throttling retries
+    "pydantic>=2.9",
+    "rich>=13.9",
+    "typer>=0.12",
+    "claude-agent-sdk>=0.1.60",  # in-container agent loop (runs via Bedrock)
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.7",
+    "pyright>=1.1.380",
+]
+
+[project.scripts]
+proud-hare = "bot.agent:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bot"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "basic"

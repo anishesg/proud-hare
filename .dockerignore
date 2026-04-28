@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+*.pyc
+__pycache__
+infra/cdk/cdk.out
+infra/cdk/node_modules
+infra/lambda.zip
+tests
+eval

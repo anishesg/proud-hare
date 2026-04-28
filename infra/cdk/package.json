@@ -1,0 +1,23 @@
+{
+  "name": "proud-hare-infra",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "proud-hare-infra": "bin/app.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "deploy": "cdk deploy --require-approval never",
+    "diff": "cdk diff",
+    "synth": "cdk synth"
+  },
+  "devDependencies": {
+    "@types/node": "22.5.0",
+    "aws-cdk": "2.159.0",
+    "aws-cdk-lib": "2.159.0",
+    "constructs": "^10.3.0",
+    "typescript": "~5.5.0"
+  }
+}
