@@ -3,7 +3,7 @@ import {
 } from "aws-cdk-lib";
 import * as ec2 from "aws-cdk-lib/aws-ec2";
 import * as ecs from "aws-cdk-lib/aws-ecs";
-import * as ecrAssets from "aws-cdk-lib/aws-ecr-assets";
+import * as ecr from "aws-cdk-lib/aws-ecr";
 import * as iam from "aws-cdk-lib/aws-iam";
 import * as lambda from "aws-cdk-lib/aws-lambda";
 import * as lambdaEventSources from "aws-cdk-lib/aws-lambda-event-sources";
@@ -255,23 +255,8 @@ export class ProudHareStack extends Stack {
     // --- ECS cluster + Fargate task ---
     const cluster = new ecs.Cluster(this, "Cluster", { vpc });
 
-    const agentImage = new ecrAssets.DockerImageAsset(this, "AgentImage", {
-      directory: REPO_ROOT,
-      file: "infra/Dockerfile",
-      platform: ecrAssets.Platform.LINUX_AMD64,
-      buildArgs: { CACHE_BUST: "v14-exclude-claude-dir" },
-      exclude: [
-        ".git",
-        ".venv",
-        "infra/cdk/cdk.out",
-        "infra/cdk/node_modules",
-        "infra/lambda.zip",
-        "**/__pycache__",
-        "**/*.pyc",
-        "tests",
-        "eval",
-      ],
-    });
+    const agentRepo = ecr.Repository.fromRepositoryName(this, "AgentRepo", "proud-hare");
+    const agentImage = ecs.ContainerImage.fromEcrRepository(agentRepo, "latest");
 
     const taskRole = new iam.Role(this, "AgentTaskRole", {
       assumedBy: new iam.ServicePrincipal("ecs-tasks.amazonaws.com"),
@@ -296,7 +281,7 @@ export class ProudHareStack extends Stack {
       taskRole,
     });
     taskDef.addContainer("agent", {
-      image: ecs.ContainerImage.fromDockerImageAsset(agentImage),
+      image: agentImage,
       logging: ecs.LogDriver.awsLogs({ streamPrefix: "proud-hare" }),
       environment: {
         AWS_REGION:            this.region,
@@ -316,7 +301,7 @@ export class ProudHareStack extends Stack {
       taskRole,
     });
     followupTaskDef.addContainer("followup-agent", {
-      image: ecs.ContainerImage.fromDockerImageAsset(agentImage),
+      image: agentImage,
       logging: ecs.LogDriver.awsLogs({ streamPrefix: "proud-hare-followup" }),
       // Dockerfile pins ENTRYPOINT to /app/entrypoint.sh (fix-agent). We must
       // override both entryPoint and command here — setting `command` alone
