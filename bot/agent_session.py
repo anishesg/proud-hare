@@ -31,9 +31,9 @@ import typer
 
 from bot.pr import DisclosureGuardError, scan_and_clean
 
-_MODEL_SONNET = "us.anthropic.claude-sonnet-4-6"
-_MODEL_OPUS = "us.anthropic.claude-opus-4-6-v1"
-_DEFAULT_BUDGET_USD = 1.50
+_MODEL_SONNET = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+_MODEL_OPUS = "us.anthropic.claude-opus-4-5-20251101-v1:0"
+_DEFAULT_BUDGET_USD = 1.00
 
 app = typer.Typer(add_completion=False)
 

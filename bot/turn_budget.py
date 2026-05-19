@@ -19,7 +19,7 @@ class TurnBudget:
     max_input_tokens: int
     max_output_tokens: int
     max_wall_seconds: int
-    max_budget_usd: float = 1.50
+    max_budget_usd: float = 1.00
 
 
 def compute_turn_budget(
@@ -47,13 +47,12 @@ def compute_turn_budget(
     if risk_level == "low":
         wall = int(wall * 0.7)
 
-    # Slight budget bump now that Opus is retired - all runs are Sonnet 4.6
-    # which is 5x cheaper. Spend headroom = fewer premature cutoffs.
+    # All runs use Sonnet 4.5 which is 5x cheaper than Opus.
     budget_usd = {
-        "low": 0.80,
-        "medium": 1.25,
-        "high": 1.75,
-    }.get(risk_level, 1.25)
+        "low": 0.60,
+        "medium": 1.00,
+        "high": 1.25,
+    }.get(risk_level, 1.00)
 
     return TurnBudget(
         max_turns=turns,

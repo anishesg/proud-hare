@@ -19,9 +19,9 @@ set -euo pipefail
 : "${AWS_REGION:?AWS_REGION required}"
 
 export CLAUDE_CODE_USE_BEDROCK=1
-export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-us.anthropic.claude-sonnet-4-6}"
+export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-us.anthropic.claude-sonnet-4-5-20250929-v1:0}"
 export MAX_WALL_SECONDS="${MAX_WALL_SECONDS:-2700}"
-export MAX_BUDGET_USD="${MAX_BUDGET_USD:-1.50}"
+export MAX_BUDGET_USD="${MAX_BUDGET_USD:-1.00}"
 
 RUN_DIR=/work/run
 mkdir -p "$RUN_DIR"

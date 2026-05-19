@@ -65,8 +65,8 @@ MAX_FEATURES_PER_CYCLE = 1
 STALE_DAYS_WARNING = 14
 MAX_WARNINGS_BEFORE_EVICTION = 2
 
-_MODEL_SONNET = "us.anthropic.claude-sonnet-4-6"
-_MODEL_OPUS = "us.anthropic.claude-opus-4-6-v1"
+_MODEL_SONNET = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+_MODEL_OPUS = "us.anthropic.claude-opus-4-5-20251101-v1:0"
 
 HIGH_VALUE_ORGS = {
     "anthropics", "openai", "google", "google-deepmind", "googleapis",

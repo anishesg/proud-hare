@@ -60,7 +60,7 @@ export class ProudHareStack extends Stack {
     const artifactBucket = new s3.Bucket(this, "Artifacts", {
       encryption: s3.BucketEncryption.S3_MANAGED,
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
-      lifecycleRules: [{ expiration: Duration.days(90) }],
+      lifecycleRules: [{ expiration: Duration.days(30) }],
       removalPolicy: RemovalPolicy.RETAIN,
     });
 
@@ -290,9 +290,9 @@ export class ProudHareStack extends Stack {
     githubSecret.grantRead(taskRole);
 
     const taskDef = new ecs.FargateTaskDefinition(this, "AgentTask", {
-      cpu: 2048,
-      memoryLimitMiB: 4096,
-      ephemeralStorageGiB: 40,
+      cpu: 1024,
+      memoryLimitMiB: 2048,
+      ephemeralStorageGiB: 30,
       taskRole,
     });
     taskDef.addContainer("agent", {
@@ -300,7 +300,7 @@ export class ProudHareStack extends Stack {
       logging: ecs.LogDriver.awsLogs({ streamPrefix: "proud-hare" }),
       environment: {
         AWS_REGION:            this.region,
-        ANTHROPIC_MODEL:       "us.anthropic.claude-sonnet-4-6",
+        ANTHROPIC_MODEL:       "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
         CLAUDE_CODE_USE_BEDROCK: "1",
         STATE_TABLE:           stateTable.tableName,
         ARTIFACT_BUCKET:       artifactBucket.bucketName,
@@ -326,12 +326,12 @@ export class ProudHareStack extends Stack {
       command: [],
       environment: {
         AWS_REGION:              this.region,
-        ANTHROPIC_MODEL:         "us.anthropic.claude-sonnet-4-6",
+        ANTHROPIC_MODEL:         "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
         CLAUDE_CODE_USE_BEDROCK: "1",
         STATE_TABLE:             stateTable.tableName,
         ARTIFACT_BUCKET:         artifactBucket.bucketName,
         GITHUB_SECRET_ARN:       githubSecret.secretArn,
-        MAX_BUDGET_USD:          "1.50",
+        MAX_BUDGET_USD:          "1.00",
       },
     });
 
@@ -440,7 +440,7 @@ export class ProudHareStack extends Stack {
 
     const agentFanOut = new sfn.Map(this, "AgentFanOut", {
       itemsPath: sfn.JsonPath.stringAt("$.candidates"),
-      maxConcurrency: 5,
+      maxConcurrency: 3,
     });
     agentFanOut.itemProcessor(agentChain);
 
@@ -556,7 +556,7 @@ export class ProudHareStack extends Stack {
 
     // --- EventBridge schedules ---
     new events.Rule(this, "ScanSchedule", {
-      schedule: events.Schedule.rate(Duration.hours(2)),
+      schedule: events.Schedule.rate(Duration.hours(4)),
       targets: [new targets.SfnStateMachine(workflow, {
         input: events.RuleTargetInput.fromObject({ mode: "rotating-scan" }),
       })],
@@ -568,7 +568,7 @@ export class ProudHareStack extends Stack {
     // FollowupFn is NOT invoked directly by schedule anymore; it's purely an
     // SQS consumer now (event-source-mapped above).
     new events.Rule(this, "MonitorSchedule", {
-      schedule: events.Schedule.rate(Duration.hours(1)),
+      schedule: events.Schedule.rate(Duration.hours(2)),
       targets: [new targets.LambdaFunction(monitorFn)],
     });
 
@@ -598,7 +598,7 @@ export class ProudHareStack extends Stack {
         budgetName: `${id}-monthly`,
         budgetType: "COST",
         timeUnit: "MONTHLY",
-        budgetLimit: { amount: 300, unit: "USD" },
+        budgetLimit: { amount: 150, unit: "USD" },
         costFilters: { TagKeyValue: ["user:Application$proud-hare"] },
       },
       notificationsWithSubscribers: [

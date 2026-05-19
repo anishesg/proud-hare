@@ -27,10 +27,10 @@ from typing import Any
 
 import httpx
 
-_MODEL_SONNET = "us.anthropic.claude-sonnet-4-6"
-_MODEL_OPUS = "us.anthropic.claude-opus-4-6-v1"
-_FOLLOWUP_BUDGET_USD = 1.50
-_FOLLOWUP_BUDGET_OPUS_USD = 3.00
+_MODEL_SONNET = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+_MODEL_OPUS = "us.anthropic.claude-opus-4-5-20251101-v1:0"
+_FOLLOWUP_BUDGET_USD = 1.00
+_FOLLOWUP_BUDGET_OPUS_USD = 2.00
 _MAX_FOLLOWUP_ATTEMPTS = 3
 _REGION = os.environ.get("AWS_REGION", "us-east-1")
 _GITHUB_SECRET_ARN = os.environ.get("GITHUB_SECRET_ARN", "")

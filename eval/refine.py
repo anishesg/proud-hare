@@ -30,12 +30,12 @@ app = typer.Typer(add_completion=False)
 
 
 REFINER_MODEL = os.environ.get(
-    "REFINER_MODEL_ID", "us.anthropic.claude-opus-4-6-v1"
+    "REFINER_MODEL_ID", "us.anthropic.claude-opus-4-5-20251101-v1:0"
 )
 
 
 REFINER_SYSTEM = """\
-You are iterating on the SYSTEM PROMPT of an autonomous bug-fixing coding agent. The agent runs inside a sandbox container with bash + file-edit tools and is driven by Claude Opus 4.6 on Bedrock.
+You are iterating on the SYSTEM PROMPT of an autonomous bug-fixing coding agent. The agent runs inside a sandbox container with bash + file-edit tools and is driven by Claude Sonnet 4.5 on Bedrock.
 
 You receive:
   * The current system prompt, verbatim.

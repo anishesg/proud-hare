@@ -22,7 +22,7 @@ except ImportError:
     boto3 = None  # type: ignore
 
 _JUDGE_MODEL = os.environ.get(
-    "JUDGE_MODEL_ID", "us.anthropic.claude-sonnet-4-6"
+    "JUDGE_MODEL_ID", "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
 )
 
 RUBRIC_ITEMS: list[dict[str, str]] = [
